@@ -2,55 +2,65 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import SectionHeader from "../components/SectionHeader.astro";
+import PipelineDiagram from "../components/PipelineDiagram.astro";
 import ExpertiseGrid from "../components/ExpertiseGrid.astro";
 import CTAButton from "../components/CTAButton.astro";
-import {
-  siteConfig,
-  aboutContent,
-  executiveSummary,
-  portfolioThesis,
-} from "../data/portfolio";
+import { siteConfig, aboutContent, operatingModel } from "../data/portfolio";
 ---
 
 <Layout
   title="About"
-  description="Perrin Research LLC builds software, models, and reports across AI/ML, muscular dystrophy, drug development, and biophysics."
+  description="Perrin Research LLC is an idea foundry: ideas become prototypes, prototypes are measured for value, and the valuable ones ship as applications or writing."
 >
   <div class="page">
-    <Hero compact />
+    <Hero compact overline="About" title="An idea foundry" />
 
-    <section class="section">
-      <SectionHeader title="Our mission" />
-      <p>{aboutContent.mission}</p>
-      <p class="summary">{executiveSummary}</p>
+    <section class="section reveal">
+      <p class="lead">{aboutContent.mission}</p>
     </section>
 
-    <section class="section">
-      <SectionHeader title="Portfolio approach" />
-      <p>{portfolioThesis}</p>
+    <section class="section reveal">
+      <SectionHeader label="The loop" title="How work moves" />
+      <PipelineDiagram />
+      <dl class="model-detail">
+        {
+          operatingModel.map((step) => (
+            <div class="model-row">
+              <dt>
+                <span class="mono num">{step.num}</span> {step.name}
+              </dt>
+              <dd>{step.description}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </section>
 
-    <section class="section">
-      <SectionHeader title="Areas of expertise" />
+    <section class="section reveal">
+      <SectionHeader label="The machinery" title="Agents run the foundry" />
+      <p class="muted">{aboutContent.method}</p>
+    </section>
+
+    <section class="section reveal">
+      <SectionHeader label="Raw material" title="Domains" />
       <ExpertiseGrid />
     </section>
 
-    <section class="section">
-      <SectionHeader title="Founder" />
-      <p>{aboutContent.founder}</p>
-      <p>{aboutContent.credibility}</p>
+    <section class="section reveal">
+      <SectionHeader label="The founder" title="B. Scott Perrin, Jr., Ph.D." />
+      <p class="muted">{aboutContent.founder}</p>
+      <p class="muted">{aboutContent.credibility}</p>
     </section>
 
-    <section class="section legacy">
+    <section class="section legacy reveal">
       <SectionHeader
-        title="Research archive"
-        subtitle="Prior scientific portfolio including publications, computational biophysics tools, and team bios."
+        label="Archive"
+        title="Prior research"
+        subtitle="Peer-reviewed work in membrane protein modeling, metalloprotein redox chemistry, and open-source scientific software."
       />
-      <p>
-        Our earlier research site documents peer-reviewed work in membrane protein modeling,
-        metalloprotein redox chemistry, and open-source scientific software.
-      </p>
-      <CTAButton href={siteConfig.legacyResearchUrl}>Browse research archive</CTAButton>
+      <CTAButton href={siteConfig.legacyResearchUrl} variant="secondary">
+        Browse research archive
+      </CTAButton>
     </section>
   </div>
 </Layout>
@@ -66,21 +76,45 @@ import {
     margin-bottom: var(--space-xl);
   }
 
-  .section p {
+  .lead {
+    font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+    line-height: 1.6;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .muted {
     color: var(--color-text-muted);
   }
 
-  .summary {
-    margin-top: var(--space-md);
-    padding-top: var(--space-md);
-    border-top: 1px solid var(--color-border-subtle);
-    font-style: italic;
+  .model-detail {
+    margin: var(--space-lg) 0 0;
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .model-row dt {
+    font-weight: 700;
+    font-size: 1.0625rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .num {
+    color: var(--color-ember);
+    font-size: 0.8125rem;
+    margin-right: 0.35rem;
+  }
+
+  .model-row dd {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
   }
 
   .legacy {
     padding: var(--space-lg);
-    background: var(--color-bg-elevated);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+    background: var(--color-bg-elevated);
   }
 </style>

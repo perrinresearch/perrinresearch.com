@@ -1,0 +1,169 @@
+---
+import { operatingModel, modelBranches } from "../data/portfolio";
+---
+
+<div class="pipeline" role="img" aria-label="Operating model: capture, prototype, evaluate, ship — with a feedback loop back to capture">
+  <ol class="pipeline-track">
+    {
+      operatingModel.map((step, i) => (
+        <li class="pipeline-step" style={`--i: ${i}`}>
+          <span class="step-num">{step.num}</span>
+          <span class="step-name">{step.name}</span>
+          {i < operatingModel.length - 1 && (
+            <span class="step-arrow" aria-hidden="true">
+              <span class="pulse" />
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+  <p class="loop-label" aria-hidden="true">↺ low-signal ideas cycle back with what we learned</p>
+</div>
+
+<div class="branches">
+  {
+    modelBranches.map((branch) => (
+      <div class="branch">
+        <p class="branch-condition">{branch.condition}</p>
+        <p class="branch-outcome">{branch.outcome}</p>
+        <p class="branch-examples">{branch.examples}</p>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .pipeline {
+    margin-bottom: var(--space-lg);
+  }
+
+  .pipeline-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-sm);
+  }
+
+  .pipeline-step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    animation: step-in 0.6s ease both;
+    animation-delay: calc(var(--i) * 0.15s);
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-ember);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.3rem 0.5rem;
+    background: var(--color-bg-elevated);
+  }
+
+  .step-name {
+    font-weight: 700;
+    font-size: clamp(1.125rem, 2.6vw, 1.625rem);
+    letter-spacing: -0.01em;
+  }
+
+  .step-arrow {
+    position: relative;
+    width: clamp(2rem, 5vw, 4rem);
+    height: 2px;
+    background: var(--color-border);
+    overflow: hidden;
+    border-radius: 1px;
+  }
+
+  .pulse {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    background: var(--color-ember);
+    animation: pulse-move 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.4s);
+  }
+
+  @keyframes pulse-move {
+    0% {
+      transform: translateX(-110%);
+    }
+    60%,
+    100% {
+      transform: translateX(280%);
+    }
+  }
+
+  .loop-label {
+    margin: var(--space-sm) 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-text-subtle);
+  }
+
+  .branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-sm);
+  }
+
+  .branch {
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-ember);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-bg-elevated);
+  }
+
+  .branch-condition {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-subtle);
+  }
+
+  .branch-outcome {
+    margin: 0.35rem 0 0.2rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .branch-examples {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pipeline-step {
+      animation: none;
+    }
+
+    .pulse {
+      animation: none;
+      transform: translateX(280%);
+    }
+  }
+</style>

@@ -1,35 +1,88 @@
 ---
 interface Props {
   compact?: boolean;
+  overline?: string;
+  title?: string;
 }
 
-const { compact = false } = Astro.props;
+const { compact = false, overline, title } = Astro.props;
 ---
 
-<section class:list={["hero", { compact }]}>
-  <img
-    src="/PerrinResearch.svg"
-    alt="Perrin Research"
-    class="logo"
-    width="560"
-    height="239"
-  />
-  <slot />
-</section>
+{
+  compact ? (
+    <section class="hero compact">
+      {overline && <p class="overline">{overline}</p>}
+      {title && <h1 class="compact-title">{title}</h1>}
+      <slot />
+    </section>
+  ) : (
+    <section class="hero">
+      <p class="overline hero-overline">Perrin Research · Idea Foundry</p>
+      <h1 class="headline">
+        Ideas in.<br />
+        <span class="accent">Evidence</span> out.
+      </h1>
+      <p class="hero-lead">
+        We translate ideas into working prototypes, measure them for value, and
+        ship the ones that earn it. Interactive ideas become
+        <strong> applications</strong>. Static ideas become
+        <strong> writing</strong>. AI agents run the loop.
+      </p>
+      <slot />
+    </section>
+  )
+}
 
 <style>
   .hero {
-    text-align: center;
-    padding: var(--space-xl) 0 var(--space-lg);
+    text-align: left;
+    padding: var(--space-2xl) 0 var(--space-xl);
+    position: relative;
   }
 
   .hero.compact {
-    padding: var(--space-lg) 0 var(--space-md);
+    padding: var(--space-xl) 0 var(--space-lg);
   }
 
-  .logo {
-    width: min(100%, 34rem);
-    height: auto;
-    margin: 0 auto;
+  .hero-overline {
+    margin: 0 0 var(--space-sm);
+  }
+
+  .headline {
+    margin: 0 0 var(--space-md);
+    max-width: 16ch;
+  }
+
+  .accent {
+    color: var(--color-ember);
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .accent::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.08em;
+    height: 0.12em;
+    background: var(--color-ember-dim);
+    z-index: -1;
+  }
+
+  .hero-lead {
+    font-size: clamp(1.0625rem, 2vw, 1.25rem);
+    color: var(--color-text-muted);
+    max-width: 42rem;
+    margin: 0 0 var(--space-lg);
+  }
+
+  .hero-lead strong {
+    color: var(--color-text);
+  }
+
+  .compact-title {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    margin: var(--space-xs) 0 0;
   }
 </style>

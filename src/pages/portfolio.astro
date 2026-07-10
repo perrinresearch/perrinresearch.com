@@ -1,45 +1,62 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import SectionHeader from "../components/SectionHeader.astro";
-import ProductCard from "../components/ProductCard.astro";
-import { applications, contentProducts } from "../data/portfolio";
+import PrototypeCard from "../components/PrototypeCard.astro";
+import { prototypes, stageMeta, type PrototypeStage } from "../data/portfolio";
+
+const stageOrder: PrototypeStage[] = ["shipped", "evaluation", "prototype", "idea"];
+
+const grouped = stageOrder
+  .map((stage) => ({
+    stage,
+    label: stageMeta[stage].label,
+    items: prototypes.filter((p) => p.stage === stage),
+  }))
+  .filter((g) => g.items.length > 0);
+
+const stageDescriptions: Record<PrototypeStage, string> = {
+  shipped: "Prototypes that earned their way out — live and generating value.",
+  evaluation: "Being measured against their hypothesis right now.",
+  prototype: "Under active workup — agents and humans building the artifact.",
+  idea: "Captured as hypotheses, queued for agent workup.",
+};
 ---
 
 <Layout
-  title="Portfolio"
-  description="Applications, websites, blogs, and books from Perrin Research LLC."
+  title="Pipeline"
+  description="The Perrin Research pipeline: every idea, its hypothesis, its stage, and the evidence behind it."
 >
   <div class="page">
-    <Hero compact />
+    <Hero
+      compact
+      overline="The pipeline"
+      title="Every idea, tracked in the open"
+    >
+      <p class="pipeline-intro">
+        Each entry below is an idea with a hypothesis, a stage, and a signal.
+        Interactive ideas ship as applications; static ideas ship as writing.
+        Low-signal ideas cycle back into the foundry with what we learned.
+      </p>
+    </Hero>
 
-    <section class="section">
-      <SectionHeader
-        title="Applications"
-        subtitle="Software applications addressing modeling, surveillance, and scientific literature."
-      />
-      <div class="card-grid">
-        {
-          applications.map((app) => (
-            <ProductCard product={app} kind="application" />
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="section">
-      <SectionHeader
-        title="Writing"
-        subtitle="Published and in-progress work on AI engineering, Duchenne, and muscle plasticity."
-      />
-      <div class="card-grid">
-        {
-          contentProducts.map((product) => (
-            <ProductCard product={product} kind="content" />
-          ))
-        }
-      </div>
-    </section>
+    {
+      grouped.map((group) => (
+        <section class="section reveal">
+          <header class="stage-header">
+            <h2 class:list={["stage-title", group.stage]}>
+              <span class="stage-marker" aria-hidden="true" />
+              {group.label}
+            </h2>
+            <p class="stage-desc">{stageDescriptions[group.stage]}</p>
+          </header>
+          <div class="card-grid">
+            {group.items.map((p) => (
+              <PrototypeCard prototype={p} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
   </div>
 </Layout>
 
@@ -50,13 +67,49 @@ import { applications, contentProducts } from "../data/portfolio";
     padding: 0 var(--space-md) var(--space-xl);
   }
 
+  .pipeline-intro {
+    color: var(--color-text-muted);
+    max-width: var(--max-width-narrow);
+    margin: var(--space-sm) 0 0;
+  }
+
   .section {
     margin-bottom: var(--space-xl);
   }
 
+  .stage-header {
+    margin-bottom: var(--space-md);
+  }
+
+  .stage-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.35rem;
+    font-size: 1.5rem;
+  }
+
+  .stage-marker {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .stage-title.shipped .stage-marker { background: var(--color-signal-ship); box-shadow: 0 0 10px var(--color-signal-ship); }
+  .stage-title.evaluation .stage-marker { background: var(--color-signal-eval); box-shadow: 0 0 10px var(--color-signal-eval); }
+  .stage-title.prototype .stage-marker { background: var(--color-signal-proto); box-shadow: 0 0 10px var(--color-signal-proto); }
+  .stage-title.idea .stage-marker { background: var(--color-signal-idea); }
+
+  .stage-desc {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+
   .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: var(--space-md);
   }
 </style>

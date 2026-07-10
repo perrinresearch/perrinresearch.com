@@ -1,0 +1,224 @@
+---
+import type { Prototype } from "../data/portfolio";
+import { stageMeta } from "../data/portfolio";
+
+interface Props {
+  prototype: Prototype;
+}
+
+const { prototype: p } = Astro.props;
+
+const kindLabels: Record<string, string> = {
+  application: "Application",
+  blog: "Blog",
+  book: "Book",
+};
+
+const stages = ["idea", "prototype", "evaluation", "shipped"] as const;
+const currentOrder = stageMeta[p.stage].order;
+
+const hasLink = Boolean(p.href);
+const isExternal = hasLink && p.href?.startsWith("http");
+---
+
+<article class="card" data-stage={p.stage}>
+  <div class="card-top">
+    <span class="ref mono">{p.ref}</span>
+    <span class="form mono">{p.form === "interactive" ? "◇ interactive" : "▤ static"} · {kindLabels[p.kind]}</span>
+  </div>
+
+  <h3 class="card-title">{p.name}</h3>
+  <p class="hypothesis">{p.hypothesis}</p>
+
+  <div class="stage-track" aria-label={`Stage: ${stageMeta[p.stage].label}`}>
+    {
+      stages.map((s) => (
+        <span
+          class:list={[
+            "stage-dot",
+            s,
+            {
+              reached: stageMeta[s].order <= currentOrder,
+              current: s === p.stage,
+            },
+          ]}
+          title={stageMeta[s].label}
+        />
+      ))
+    }
+    <span class="stage-label mono">{stageMeta[p.stage].label}</span>
+  </div>
+
+  {p.signal && <p class="signal mono">▲ {p.signal}</p>}
+
+  <div class="card-actions">
+    {
+      hasLink ? (
+        <a
+          href={p.href}
+          class="card-link"
+          {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
+          {p.form === "interactive" ? "Open prototype" : "Read it"}
+          {isExternal && <span class="external-icon" aria-hidden="true">↗</span>}
+        </a>
+      ) : (
+        <span class="card-link disabled">In the foundry</span>
+      )
+    }
+    {
+      p.github && (
+        <a
+          href={p.github}
+          class="card-link secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Source
+          <span class="external-icon" aria-hidden="true">↗</span>
+        </a>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .card {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-ember-deep);
+    box-shadow: var(--shadow-glow), var(--shadow-card);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    font-size: 0.75rem;
+  }
+
+  .ref {
+    color: var(--color-ember);
+    letter-spacing: 0.1em;
+  }
+
+  .form {
+    color: var(--color-text-subtle);
+    letter-spacing: 0.05em;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.375rem;
+  }
+
+  .hypothesis {
+    margin: 0;
+    flex: 1;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .stage-track {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .stage-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-border);
+    transition: background 0.2s ease;
+  }
+
+  .stage-dot.reached.idea { background: var(--color-signal-idea); }
+  .stage-dot.reached.prototype { background: var(--color-signal-proto); }
+  .stage-dot.reached.evaluation { background: var(--color-signal-eval); }
+  .stage-dot.reached.shipped { background: var(--color-signal-ship); }
+
+  .stage-dot.current {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+    animation: dot-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes dot-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.35); }
+  }
+
+  .stage-label {
+    margin-left: 0.35rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+  }
+
+  [data-stage="shipped"] .stage-label { color: var(--color-signal-ship); }
+  [data-stage="evaluation"] .stage-label { color: var(--color-signal-eval); }
+  [data-stage="prototype"] .stage-label { color: var(--color-signal-proto); }
+
+  .signal {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--color-text-subtle);
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: auto;
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .card-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .card-link.secondary {
+    color: var(--color-text-muted);
+  }
+
+  .card-link.secondary:hover {
+    color: var(--color-text);
+  }
+
+  .card-link.disabled {
+    color: var(--color-text-subtle);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .external-icon {
+    font-size: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .stage-dot.current {
+      animation: none;
+      transition: none;
+    }
+  }
+</style>

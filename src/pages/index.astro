@@ -2,71 +2,86 @@
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import SectionHeader from "../components/SectionHeader.astro";
-import ProductCard from "../components/ProductCard.astro";
+import PipelineDiagram from "../components/PipelineDiagram.astro";
+import PrototypeCard from "../components/PrototypeCard.astro";
 import ExpertiseGrid from "../components/ExpertiseGrid.astro";
 import CTAButton from "../components/CTAButton.astro";
 import {
   siteConfig,
   executiveSummary,
-  portfolioThesis,
-  forwardLooking,
-  applications,
-  contentProducts,
+  agentsNote,
+  prototypes,
+  stageMeta,
 } from "../data/portfolio";
+
+const featured = [...prototypes]
+  .sort((a, b) => stageMeta[b.stage].order - stageMeta[a.stage].order)
+  .slice(0, 3);
+
+const counts = {
+  total: prototypes.length,
+  shipped: prototypes.filter((p) => p.stage === "shipped").length,
+  active: prototypes.filter((p) => p.stage !== "shipped").length,
+};
 ---
 
 <Layout title={siteConfig.name} description={executiveSummary}>
   <div class="page">
-    <Hero />
+    <Hero>
+      <div class="cta-group">
+        <CTAButton href="/portfolio">See the pipeline</CTAButton>
+        <CTAButton href="/about" variant="secondary">How the foundry works</CTAButton>
+      </div>
+    </Hero>
 
-    <section class="section summary">
-      <p class="lead">{executiveSummary}</p>
+    <section class="section reveal">
+      <SectionHeader
+        label="The operating model"
+        title="Every idea earns its way out"
+        subtitle="Nothing ships on opinion. Ideas become prototypes, prototypes generate evidence, and the evidence decides."
+      />
+      <PipelineDiagram />
     </section>
 
-    <section class="section">
+    <section class="section agents reveal">
+      <div class="agents-inner">
+        <p class="overline">Powered by AI agents</p>
+        <p class="agents-text">{agentsNote}</p>
+      </div>
+    </section>
+
+    <section class="section reveal">
       <SectionHeader
-        title="Applications"
-        subtitle="Software tools built on deep domain expertise."
+        label="Now in the pipeline"
+        title="Live from the foundry"
+        subtitle={`${counts.total} prototypes tracked · ${counts.active} in flight · ${counts.shipped} shipped`}
       />
       <div class="card-grid">
-        {
-          applications.map((app) => (
-            <ProductCard product={app} kind="application" />
-          ))
-        }
+        {featured.map((p) => <PrototypeCard prototype={p} />)}
       </div>
       <p class="section-link">
-        <a href="/portfolio">View full portfolio →</a>
+        <a href="/portfolio">View the full pipeline →</a>
       </p>
     </section>
 
-    <section class="section">
+    <section class="section reveal">
       <SectionHeader
-        title="Writing"
-        subtitle="Thought leadership connecting science, engineering, and human impact."
+        label="Raw material"
+        title="Where our ideas come from"
+        subtitle="Prototypes are only as good as the domain depth behind them. Ours comes from four places."
       />
-      <div class="card-grid">
-        {
-          contentProducts.map((product) => (
-            <ProductCard product={product} kind="content" />
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="section thesis">
-      <SectionHeader title="Why this portfolio" />
-      <p>{portfolioThesis}</p>
-    </section>
-
-    <section class="section">
-      <SectionHeader title="Areas of expertise" />
       <ExpertiseGrid />
     </section>
 
-    <section class="section forward">
-      <p class="forward-text">{forwardLooking}</p>
-      <div class="cta-group">
+    <section class="section forward reveal">
+      <p class="overline">The bet</p>
+      <p class="forward-text">
+        Most organizations decide what to build, then build it. We build first —
+        cheaply, with agents — and let measured value decide what deserves to
+        exist. This site, like everything we make, is a prototype that earned
+        its place.
+      </p>
+      <div class="cta-group centered">
         <CTAButton href="/contact">Get in touch</CTAButton>
         <CTAButton href={siteConfig.githubOrg} variant="secondary" external>
           View on GitHub
@@ -84,27 +99,42 @@ import {
   }
 
   .section {
-    margin-bottom: var(--space-xl);
+    margin-bottom: var(--space-2xl);
   }
 
-  .summary {
-    text-align: center;
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .cta-group.centered {
+    justify-content: center;
+  }
+
+  .agents {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(ellipse at top left, var(--color-ember-dim), transparent 55%),
+      var(--color-bg-elevated);
+    padding: var(--space-lg);
+  }
+
+  .agents-inner {
     max-width: var(--max-width-narrow);
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: var(--space-xl);
   }
 
-  .lead {
-    font-size: 1.1875rem;
-    line-height: 1.7;
-    color: var(--color-text);
-    margin: 0;
+  .agents-text {
+    margin: var(--space-sm) 0 0;
+    font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+    line-height: 1.55;
+    font-weight: 500;
   }
 
   .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: var(--space-md);
   }
 
@@ -118,35 +148,19 @@ import {
     text-decoration: none;
   }
 
-  .thesis p {
-    font-size: 1.0625rem;
-    color: var(--color-text-muted);
-    margin: 0;
-  }
-
-  .forward-text {
-    font-size: 1.0625rem;
-    color: var(--color-text-muted);
-    max-width: var(--max-width-narrow);
-    margin: 0;
-  }
-
   .forward {
     text-align: center;
-    padding: var(--space-lg);
-    background: var(--color-bg-elevated);
+    padding: var(--space-xl) var(--space-lg);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+    background: var(--color-bg-elevated);
   }
 
   .forward-text {
-    margin: 0 auto var(--space-lg);
-  }
-
-  .cta-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-    justify-content: center;
+    font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+    line-height: 1.55;
+    font-weight: 500;
+    max-width: 46rem;
+    margin: var(--space-sm) auto var(--space-lg);
   }
 </style>

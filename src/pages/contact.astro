@@ -9,25 +9,24 @@ const mailtoHref = `mailto:${siteConfig.contactEmail}?subject=Perrin%20Research%
 
 <Layout
   title="Contact"
-  description="Get in touch with Perrin Research LLC for collaborations, partnerships, and general inquiries."
+  description="Get in touch with Perrin Research LLC — bring us an idea worth testing, a collaboration, or a question."
 >
   <div class="page">
-    <Hero compact />
+    <Hero compact overline="Contact" title="Bring us an idea" />
 
-    <section class="contact-card">
-      <h2>Get in touch</h2>
-      <p>
-        Whether you are interested in our software, research direction, or potential
-        collaboration, we welcome your message.
+    <section class="contact-card reveal">
+      <p class="pitch">
+        Have an idea worth testing? A collaboration in one of our domains? A
+        question about a prototype in the pipeline? The foundry door is open.
       </p>
 
       <div class="contact-details">
         <div class="contact-item">
-          <span class="label">Email</span>
+          <span class="label overline">Email</span>
           <a href={mailtoHref}>{siteConfig.contactEmail}</a>
         </div>
         <div class="contact-item">
-          <span class="label">GitHub</span>
+          <span class="label overline">GitHub</span>
           <a href={siteConfig.githubOrg} target="_blank" rel="noopener noreferrer">
             github.com/PerrinResearch
           </a>
@@ -47,20 +46,17 @@ const mailtoHref = `mailto:${siteConfig.contactEmail}?subject=Perrin%20Research%
   }
 
   .contact-card {
-    background: var(--color-bg-elevated);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--space-lg);
-    box-shadow: var(--shadow-sm);
+    background:
+      radial-gradient(ellipse at top right, var(--color-ember-dim), transparent 55%),
+      var(--color-bg-elevated);
   }
 
-  .contact-card h2 {
-    margin: 0 0 var(--space-sm);
-    color: var(--color-burgundy-dark);
-  }
-
-  .contact-card > p {
+  .pitch {
     color: var(--color-text-muted);
+    font-size: 1.0625rem;
     margin-bottom: var(--space-lg);
   }
 
@@ -78,17 +74,10 @@ const mailtoHref = `mailto:${siteConfig.contactEmail}?subject=Perrin%20Research%
     gap: 0.25rem;
   }
 
-  .label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-text-subtle);
-  }
-
   .contact-item a {
     font-weight: 500;
     text-decoration: none;
+    font-size: 1.0625rem;
   }
 
   .contact-item a:hover {

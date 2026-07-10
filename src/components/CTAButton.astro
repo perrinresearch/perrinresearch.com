@@ -21,34 +21,36 @@ const { href, variant = "primary", external = false } = Astro.props;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.75rem 1.5rem;
+    padding: 0.8rem 1.6rem;
     font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: none;
     border-radius: var(--radius-md);
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+      box-shadow 0.15s ease;
   }
 
   .primary {
-    background: var(--color-burgundy-dark);
-    color: #fff;
-    border: 2px solid var(--color-burgundy-dark);
+    background: var(--color-ember);
+    color: var(--color-bg);
+    border: 2px solid var(--color-ember);
   }
 
   .primary:hover {
-    background: var(--color-burgundy);
-    border-color: var(--color-burgundy);
-    color: #fff;
+    background: var(--color-ember-deep);
+    border-color: var(--color-ember-deep);
+    color: var(--color-text);
+    box-shadow: var(--shadow-glow);
   }
 
   .secondary {
     background: transparent;
-    color: var(--color-burgundy-dark);
-    border: 2px solid var(--color-burgundy);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
   }
 
   .secondary:hover {
-    background: var(--color-burgundy-dark);
-    color: #fff;
+    border-color: var(--color-ember);
+    color: var(--color-ember);
   }
 </style>
