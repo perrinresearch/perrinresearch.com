@@ -1,0 +1,97 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import CTAButton from "../components/CTAButton.astro";
+import { siteConfig } from "../data/portfolio";
+
+const mailtoHref = `mailto:${siteConfig.contactEmail}?subject=Perrin%20Research%20inquiry`;
+---
+
+<Layout
+  title="Contact"
+  description="Get in touch with Perrin Research LLC for collaborations, partnerships, and general inquiries."
+>
+  <div class="page">
+    <Hero compact />
+
+    <section class="contact-card">
+      <h2>Get in touch</h2>
+      <p>
+        Whether you are interested in our software, research direction, or potential
+        collaboration, we welcome your message.
+      </p>
+
+      <div class="contact-details">
+        <div class="contact-item">
+          <span class="label">Email</span>
+          <a href={mailtoHref}>{siteConfig.contactEmail}</a>
+        </div>
+        <div class="contact-item">
+          <span class="label">GitHub</span>
+          <a href={siteConfig.githubOrg} target="_blank" rel="noopener noreferrer">
+            github.com/PerrinResearch
+          </a>
+        </div>
+      </div>
+
+      <CTAButton href={mailtoHref}>Send an email</CTAButton>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    max-width: var(--max-width-narrow);
+    margin: 0 auto;
+    padding: 0 var(--space-md) var(--space-xl);
+  }
+
+  .contact-card {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .contact-card h2 {
+    margin: 0 0 var(--space-sm);
+    color: var(--color-burgundy-dark);
+  }
+
+  .contact-card > p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+  }
+
+  .contact-details {
+    display: grid;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-subtle);
+  }
+
+  .contact-item a {
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .contact-item a:hover {
+    text-decoration: underline;
+  }
+</style>

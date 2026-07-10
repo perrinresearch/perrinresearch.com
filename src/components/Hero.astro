@@ -1,0 +1,35 @@
+---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<section class:list={["hero", { compact }]}>
+  <img
+    src="/PerrinResearch.svg"
+    alt="Perrin Research"
+    class="logo"
+    width="560"
+    height="239"
+  />
+  <slot />
+</section>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: var(--space-xl) 0 var(--space-lg);
+  }
+
+  .hero.compact {
+    padding: var(--space-lg) 0 var(--space-md);
+  }
+
+  .logo {
+    width: min(100%, 34rem);
+    height: auto;
+    margin: 0 auto;
+  }
+</style>

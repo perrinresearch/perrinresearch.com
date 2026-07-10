@@ -1,0 +1,304 @@
+---
+import "../styles/tokens.css";
+import { siteConfig, executiveSummary } from "../data/portfolio";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = executiveSummary,
+  ogImage = "/PerrinResearch.svg",
+} = Astro.props;
+
+const fullTitle = title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, siteConfig.siteUrl).href;
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/PerrinResearch.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(ogImage, siteConfig.siteUrl).href} />
+    <meta property="og:site_name" content={siteConfig.name} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="brand">
+          <span class="brand-name">Perrin Research</span>
+        </a>
+
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+          <ul>
+            {
+              navLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class:list={[{ active: Astro.url.pathname === link.href }]}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <p class="footer-name">{siteConfig.name}</p>
+          <p class="footer-tagline">{siteConfig.tagline}</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <ul>
+            {
+              navLinks.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))
+            }
+            <li>
+              <a href={siteConfig.githubOrg} target="_blank" rel="noopener noreferrer">GitHub</a>
+            </li>
+            <li>
+              <a href={siteConfig.legacyResearchUrl}>Research archive</a>
+            </li>
+          </ul>
+        </nav>
+
+        <p class="footer-copy">
+          &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector(".nav-toggle");
+      const nav = document.querySelector("#site-nav");
+
+      toggle?.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        nav?.classList.toggle("open");
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-sm);
+    background: var(--color-burgundy-dark);
+    color: #fff;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    z-index: 100;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: var(--space-sm);
+  }
+
+  .site-header {
+    background: var(--color-bg-elevated);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-sm) var(--space-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .brand {
+    text-decoration: none;
+    color: var(--color-burgundy-dark);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .brand:hover {
+    color: var(--color-burgundy);
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-xs);
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--color-burgundy-dark);
+    border-radius: 1px;
+  }
+
+  .site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-md);
+  }
+
+  .site-nav a {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .site-nav a:hover,
+  .site-nav a.active {
+    color: var(--color-burgundy-dark);
+    border-bottom-color: var(--color-burgundy);
+  }
+
+  main {
+    min-height: 60vh;
+  }
+
+  .site-footer {
+    background: var(--color-bg-elevated);
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-2xl);
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .footer-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .footer-name {
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+    color: var(--color-burgundy-dark);
+  }
+
+  .footer-tagline {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-text-subtle);
+  }
+
+  .footer-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .footer-nav a {
+    font-size: 0.875rem;
+    text-decoration: none;
+    color: var(--color-text-muted);
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-burgundy-dark);
+  }
+
+  .footer-copy {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-subtle);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  @media (max-width: 640px) {
+    .nav-toggle {
+      display: flex;
+    }
+
+    .site-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--color-bg-elevated);
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .site-nav.open {
+      display: block;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .site-header {
+      position: relative;
+    }
+  }
+</style>

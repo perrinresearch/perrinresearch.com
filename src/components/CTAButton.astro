@@ -1,0 +1,54 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+  external?: boolean;
+}
+
+const { href, variant = "primary", external = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={["cta", variant]}
+  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+>
+  <slot />
+</a>
+
+<style>
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .primary {
+    background: var(--color-burgundy-dark);
+    color: #fff;
+    border: 2px solid var(--color-burgundy-dark);
+  }
+
+  .primary:hover {
+    background: var(--color-burgundy);
+    border-color: var(--color-burgundy);
+    color: #fff;
+  }
+
+  .secondary {
+    background: transparent;
+    color: var(--color-burgundy-dark);
+    border: 2px solid var(--color-burgundy);
+  }
+
+  .secondary:hover {
+    background: var(--color-burgundy-dark);
+    color: #fff;
+  }
+</style>

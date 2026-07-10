@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { applications, contentProducts } from "../data/portfolio";
+---
+
+<Layout
+  title="Portfolio"
+  description="Applications, websites, blogs, and books from Perrin Research LLC."
+>
+  <div class="page">
+    <Hero compact />
+
+    <section class="section">
+      <SectionHeader
+        title="Applications"
+        subtitle="Software applications addressing modeling, surveillance, and scientific literature."
+      />
+      <div class="card-grid">
+        {
+          applications.map((app) => (
+            <ProductCard product={app} kind="application" />
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <SectionHeader
+        title="Writing"
+        subtitle="Published and in-progress work on AI engineering, Duchenne, and muscle plasticity."
+      />
+      <div class="card-grid">
+        {
+          contentProducts.map((product) => (
+            <ProductCard product={product} kind="content" />
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .page {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-md) var(--space-xl);
+  }
+
+  .section {
+    margin-bottom: var(--space-xl);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-md);
+  }
+</style>
