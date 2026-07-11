@@ -102,6 +102,19 @@ export const stageMeta: Record<
 
 export const prototypes: Prototype[] = [
   {
+    id: "perrin-research",
+    ref: "PR-000",
+    name: "Perrin Research",
+    hypothesis:
+      "A public site that explains the foundry operating model and pipeline can attract collaborators and validate the portfolio thesis.",
+    form: "interactive",
+    kind: "application",
+    stage: "shipped",
+    signal: "Live at dev.perrinresearch.com — production at perrinresearch.com",
+    href: "https://dev.perrinresearch.com",
+    github: "https://github.com/perrinresearch/perrinresearch.com",
+  },
+  {
     id: "restore79",
     ref: "PR-001",
     name: "Restore79",
