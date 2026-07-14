@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: "idea → prototype → evidence → product",
   siteUrl: "https://dev.perrinresearch.com",
   githubOrg: "https://github.com/PerrinResearch",
-  contactEmail: "scott@perrinresearch.com",
+  contactEmail: "info@perrinresearch.com",
   legacyResearchUrl: "/projects/",
 };
 
