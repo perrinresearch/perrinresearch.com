@@ -16,6 +16,7 @@ const {
 
 const fullTitle = title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, siteConfig.siteUrl).href;
+const evalCollectorToken = import.meta.env.PUBLIC_FOUNDRY_EVAL_TOKEN;
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -147,6 +148,18 @@ const navLinks = [
 
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
     </script>
+    {
+      evalCollectorToken && (
+        <script
+          is:inline
+          src="https://foundry.perrinresearch.com/eval/collectors/web/foundry-eval.js"
+          data-api-base="https://foundry.perrinresearch.com/eval"
+          data-project-ref="PR-000"
+          data-token={evalCollectorToken}
+          defer
+        />
+      )
+    }
   </body>
 </html>
 
