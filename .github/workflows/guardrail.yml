@@ -1,0 +1,20 @@
+name: guardrail
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Guardrail scan
+        env:
+          # Optional repository secret: a regex of terms that must never appear in tracked files.
+          BANNED_TERMS_REGEX: ${{ secrets.BANNED_TERMS_REGEX }}
+        run: python scripts/guardrail_scan.py
