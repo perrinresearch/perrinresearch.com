@@ -12,6 +12,16 @@ The site presents:
 
 Built with Astro for fast static generation with islands of interactivity.
 
+## Node version (required)
+
+**Node.js 22.12+** is required (`package.json` `engines`, `.nvmrc`, `.npmrc` `engine-strict=true`). `npm install` and `scripts/deploy.sh` fail on older Node.
+
+```bash
+nvm install 22.12   # once
+nvm use             # reads .nvmrc
+node -v             # expect v22.12.x or newer 22.x
+```
+
 ## Develop
 
 Install dependencies:

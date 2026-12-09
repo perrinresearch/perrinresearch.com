@@ -21,7 +21,16 @@ cd "$SITE_DIR"
 export NVM_DIR="$HOME/.nvm"
 # shellcheck source=/dev/null
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-nvm use 22.12 >/dev/null 2>&1 || nvm use 22 >/dev/null 2>&1 || true
+if ! nvm use 22.12 >/dev/null 2>&1 && ! nvm use 22 >/dev/null 2>&1; then
+  echo "Error: Node 22.12+ required (see .nvmrc / package.json engines)." >&2
+  echo "Install with nvm, then re-run deploy." >&2
+  exit 1
+fi
+NODE_MAJOR="$(node -p "process.versions.node.split('.')[0]")"
+if [ "$NODE_MAJOR" -lt 22 ]; then
+  echo "Error: Node $(node -v) is below 22 (required by engines)." >&2
+  exit 1
+fi
 npm run build
 
 if [ ! -d "$DIST_DIR" ]; then
